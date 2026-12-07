@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="هداية - مساحة بسيطة تساعدك على التقرب إلى الله خطوة بخطوة.">
+  <title>هداية | صنع بيد معاذ أسعد</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:'Cairo',sans-serif;scroll-behavior:smooth}
+    body{background:#070f0b;color:#e8f5ee;overflow-x:hidden}
+    a{text-decoration:none}
+    section{padding:70px 20px;max-width:1100px;margin:auto;opacity:0;transform:translateY(40px);transition:1s}
+    section.show{opacity:1;transform:translateY(0)}
+    h2{font-size:36px;text-align:center;margin-bottom:10px;color:#ffd166}
+    .sub{text-align:center;color:#a8c5b5;margin-bottom:35px;font-size:18px;line-height:1.7}
+    .btn{display:inline-block;background:linear-gradient(45deg,#ffd166,#ff9a3d);color:#1a1a1a;padding:14px 32px;border-radius:50px;font-weight:900;font-size:18px;box-shadow:0 10px 30px rgba(255,209,102,.35);transition:.3s;border:none;cursor:pointer}
+    .btn:hover{transform:scale(1.07) rotate(-1deg)}
+    nav{position:fixed;top:0;right:0;left:0;z-index:100;background:rgba(7,15,11,.85);backdrop-filter:blur(12px);display:flex;justify-content:space-between;align-items:center;padding:14px 22px;border-bottom:1px solid rgba(255,255,255,.1)}
+    nav b{font-size:22px;color:#ffd166}
+    nav b span{color:#fff}
+    nav .links{display:flex;gap:14px;font-size:14px}
+    nav .links a{color:#ddd}
+    nav .links a:hover{color:#ffd166}
+    .hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:100px 20px 40px;background:radial-gradient(circle at top,#0f5132,#070f0b 65%);position:relative;overflow:hidden}
+    .hero::before{content:'﷽';position:absolute;font-family:'Amiri';font-size:280px;opacity:.06;top:20px;pointer-events:none}
+    .mosque{font-size:90px;animation:float 3s infinite}
+    @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+    .hero h1{font-size:62px;line-height:1.1;margin:15px 0}
+    .hero h1 span{color:#ffd166;display:block;font-size:32px;margin-top:8px}
+    .hero p{max-width:650px;line-height:1.9;color:#cde8d8;font-size:18px}
+    .badge{margin-top:18px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);padding:8px 18px;border-radius:50px;font-size:14px}
+    .creator{margin-top:14px;font-size:15px;color:#ffd166;font-weight:700}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+    .card{background:linear-gradient(180deg,#122a1d,#0c1f15);border:1px solid rgba(255,255,255,.1);padding:26px;border-radius:24px;transition:.4s;cursor:pointer;position:relative;overflow:hidden}
+    .card:hover{transform:translateY(-10px) scale(1.02);border-color:#ffd166;box-shadow:0 20px 40px rgba(0,0,0,.4)}
+    .card .icon{font-size:46px}
+    .card h3{margin:12px 0 8px;font-size:22px}
+    .card p{color:#a8c5b5;line-height:1.7;font-size:15px}
+    .card .go{margin-top:14px;color:#ffd166;font-weight:800}
+    .prayer-box{background:#fff;color:#111;border-radius:28px;padding:30px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+    .prayer-box h3{font-size:26px;color:#0f5132}
+    .times{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;margin-top:20px}
+    .time{background:#eaf7ee;padding:16px;border-radius:18px;transition:.3s;cursor:pointer}
+    .time:hover{background:#0f5132;color:#fff;transform:scale(1.05)}
+    .time b{font-size:22px;display:block}
+    .time span{font-size:14px;opacity:.8}
+    .time.active{background:#ffd166;color:#111;border:2px solid #0f5132}
+    .quran{background:linear-gradient(180deg,#0f5132,#071d10);border-radius:28px;padding:30px;text-align:center;border:1px solid rgba(255,209,102,.3)}
+    .quran .arabic{font-family:'Amiri';font-size:30px;line-height:2.2;margin:18px 0}
+    .quran .trans{color:#cde8d8;line-height:1.8}
+    .surah-list{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:20px}
+    .surah{background:rgba(255,255,255,.1);padding:10px 16px;border-radius:50px;cursor:pointer;border:1px solid rgba(255,255,255,.15);transition:.3s}
+    .surah:hover{background:#ffd166;color:#111;transform:scale(1.08)}
+    .azkar{background:#fff;color:#111;border-radius:28px;padding:28px}
+    .azkar-item{border-bottom:1px dashed #ddd;padding:16px 0;display:flex;justify-content:space-between;gap:15px;align-items:center}
+    .azkar-item:last-child{border:none}
+    .azkar-item p{line-height:1.8}
+    .counter{background:#0f5132;color:#fff;min-width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px;cursor:pointer;user-select:none}
+    .counter:active{transform:scale(.9)}
+    .tasbeeh{text-align:center;background:radial-gradient(circle,#1a3a28,#070f0b);border-radius:28px;padding:35px;border:1px solid rgba(255,255,255,.1)}
+    .big-circle{width:190px;height:190px;border-radius:50%;background:linear-gradient(45deg,#ffd166,#ff9a3d);color:#111;margin:20px auto;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 0 0 15px rgba(255,209,102,.15),0 20px 40px rgba(0,0,0,.4);user-select:none;transition:.15s}
+    .big-circle:active{transform:scale(.94)}
+    .big-circle b{font-size:52px;line-height:1}
+    .big-circle span{font-size:14px}
+    .duas{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+    .dua{background:#122a1d;border:1px solid rgba(255,255,255,.1);padding:22px;border-radius:22px;line-height:2}
+    .dua b{color:#ffd166;font-size:18px}
+    .ask-box{background:#fff;color:#111;border-radius:28px;padding:28px;text-align:center}
+    .ask-box input,.ask-box textarea{width:100%;max-width:550px;padding:14px;margin:8px 0;border:1px solid #ddd;border-radius:14px;font-size:16px;outline:none}
+    .ask-box input:focus,.ask-box textarea:focus{border-color:#0f5132}
+    .ask-box button{background:#0f5132;color:#fff;padding:13px 28px;border:0;border-radius:40px;font-weight:900;font-size:16px;cursor:pointer}
+    footer{text-align:center;padding:40px 20px;color:#8aa89a;font-size:14px;line-height:1.8}
+    footer .name{color:#ffd166;font-size:20px;font-weight:900}
+    .heart{color:#ff2e63}
+    @media(max-width:700px){.hero h1{font-size:42px}nav .links{display:none}h2{font-size:28px}.hero h1 span{font-size:24px}}
+  </style>
+</head>
+<body>
+  <nav>
+    <b>هداية <span>✦</span></b>
+    <div class="links">
+      <a href="#prayer">الصلاة</a><a href="#quran">القرآن</a><a href="#azkar">الأذكار</a><a href="#tasbeeh">السبحة</a><a href="#ask">اسأل</a>
+    </div>
+    <a href="#start" style="background:#ffd166;color:#111;padding:8px 16px;border-radius:50px;font-weight:800;font-size:13px">ابدأ الآن</a>
+  </nav>
+
+  <header class="hero" id="start">
+    <div class="mosque">🕌</div>
+    <div class="badge">✨ بداية جديدة • بدون حكم • بدون خوف ✨</div>
+    <h1>هَدَايَة<span>حاسس إنك تايه؟ تعالى نبدأ من هنا</span></h1>
+    <p>موقع اتعمل عشان الشباب اللي حاسس إنه بعيد عن ربنا، ومش عارف يبدأ منين. هنا هتلاقي كل حاجة في مكان واحد: صلاة، قرآن، أذكار، أسئلة، وتوبة. خطوة خطوة، وبراحة.</p>
+    <br>
+    <a href="#prayer" class="btn">ابدأ رحلتك دلوقتي 🤲</a>
+    <a href="#quran" class="btn" style="background:#fff;margin-right:10px">افتح المصحف 📖</a>
+    <div class="creator">صُنع بكل حب وإتقان بواسطة: معاذ أسعد ❤️</div>
+    <p style="font-size:13px;opacity:.6;margin-top:8px">© 2026 - موقع هداية - جميع الحقوق محفوظة لـ معاذ أسعد</p>
+  </header>
+
+  <section id="prayer">
+    <h2>🕌 مواعيد الصلاة</h2>
+    <p class="sub">الإسكندرية - مصر • الأوقات المعروضة أمثلة تجريبية وليست مواعيد محدثة</p>
+    <div class="prayer-box">
+      <h3 id="prayerTitle">اختر صلاة لمعرفة فضلها</h3>
+      <p id="prayerDesc" style="color:#666;margin-top:8px">اضغط على أي صلاة لعرض معلوماتها.</p>
+      <div class="times">
+        <div class="time" onclick="setPrayer(this,'الفجر','5:12','من صلى الفجر في جماعة فهو في ذمة الله')"><span>🌅 الفجر</span><b>5:12</b><span>صباحًا</span></div>
+        <div class="time" onclick="setPrayer(this,'الشروق','6:45','وقت أذكار الصباح ويمتد بعد الشروق وقت صلاة الضحى')"><span>🌞 الشروق</span><b>6:45</b><span>صباحًا</span></div>
+        <div class="time" onclick="setPrayer(this,'الظهر','12:00','حافظ على الصلاة في وقتها')"><span>☀️ الظهر</span><b>12:00</b><span>ظهرًا</span></div>
+        <div class="time" onclick="setPrayer(this,'العصر','2:55','الصلاة الوسطى، حافظ عليها')"><span>🌤️ العصر</span><b>2:55</b><span>عصرًا</span></div>
+        <div class="time" onclick="setPrayer(this,'المغرب','5:12','حافظ على الصلاة في وقتها')"><span>🌇 المغرب</span><b>5:12</b><span>مساءً</span></div>
+        <div class="time" onclick="setPrayer(this,'العشاء','6:35','حافظ على الصلاة في وقتها')"><span>🌙 العشاء</span><b>6:35</b><span>مساءً</span></div>
+      </div>
+      <div style="margin-top:18px"><button class="btn" onclick="alert('خذ وقتك واستعد للصلاة، وتقبّل الله منك 🤲')">استعد للصلاة</button></div>
+    </div>
+  </section>
+
+  <section id="quran">
+    <h2>📖 آية تلمس قلبك</h2>
+    <p class="sub">اختر موضوعًا لعرض آية قرآنية مرتبطة به</p>
+    <div class="quran">
+      <div style="font-size:14px;opacity:.7">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+      <div class="arabic" id="ayahText">وَمَن يَتَّقِ اللَّهَ يَجْعَل لَّهُ مَخْرَجًا وَيَرْزُقْهُ مِنْ حَيْثُ لَا يَحْتَسِبُ</div>
+      <div class="trans" id="ayahTrans">تذكير بالتقوى والثقة برزق الله وتدبيره.</div>
+      <div class="surah-list">
+        <span class="surah" onclick="changeAyah(0)">سورة الطلاق</span>
+        <span class="surah" onclick="changeAyah(1)">سورة الشرح</span>
+        <span class="surah" onclick="changeAyah(2)">سورة يوسف</span>
+        <span class="surah" onclick="changeAyah(3)">سورة الرعد</span>
+        <span class="surah" onclick="changeAyah(4)">سورة الزمر</span>
+      </div>
+      <button class="btn" onclick="randomAyah()" style="margin-top:20px">آية عشوائية ❤️</button>
+      <p style="font-size:12px;color:#cde8d8;margin-top:14px">للتدبر، يُرجى الرجوع إلى المصحف للتحقق من النص ورقم الآية.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>🚀 ابدأ من هنا - 3 خطوات</h2>
+    <p class="sub">مش لازم تبقى مثالي. ابدأ بخطوة صغيرة واستمر.</p>
+    <div class="grid">
+      <div class="card" onclick="alert('ابدأ بالصلاة القادمة، واسأل الله العون والثبات.')"><div class="icon">🕌</div><h3>1 - صلِّ</h3><p>ابدأ بالمحافظة على الصلاة القادمة، ثم اجتهد في بقية الصلوات.</p><div class="go">ابدأ دلوقتي ←</div></div>
+      <div class="card" onclick="alert('باب التوبة مفتوح، استغفر الله واعزم على الإصلاح.')"><div class="icon">🤲</div><h3>2 - تُب</h3><p>باب التوبة مفتوح، ويمكنك الرجوع إلى الله وطلب المغفرة في أي وقت.</p><div class="go">ابدأ التوبة ←</div></div>
+      <div class="card" onclick="document.getElementById('ask').scrollIntoView({behavior:'smooth'})"><div class="icon">💬</div><h3>3 - اسأل</h3><p>لديك سؤال؟ يمكنك كتابته في قسم الأسئلة. لا تكتب معلومات شخصية حساسة.</p><div class="go">اذهب إلى الأسئلة ←</div></div>
+    </div>
+  </section>
+
+  <section id="azkar">
+    <h2>🌿 أذكار مختارة</h2>
+    <p class="sub">اضغط على العداد لتسجيل عدد مرات التكرار على هذه الصفحة</p>
+    <div class="azkar">
+      <div class="azkar-item"><p><b>أستغفر الله العظيم</b><br><span style="color:#666;font-size:14px">استغفر الله واطلب منه المغفرة.</span></p><div class="counter" onclick="count(this)">0</div></div>
+      <div class="azkar-item"><p><b>سبحان الله وبحمده</b><br><span style="color:#666;font-size:14px">ذكر عظيم ورد فضله في السنة النبوية.</span></p><div class="counter" onclick="count(this)">0</div></div>
+      <div class="azkar-item"><p><b>اللهم صلِّ على محمد</b><br><span style="color:#666;font-size:14px">أكثر من الصلاة والسلام على النبي ﷺ.</span></p><div class="counter" onclick="count(this)">0</div></div>
+      <div class="azkar-item"><p><b>لا إله إلا الله وحده لا شريك له</b><br><span style="color:#666;font-size:14px">من أطيب الذكر.</span></p><div class="counter" onclick="count(this)">0</div></div>
+    </div>
+  </section>
+
+  <section id="tasbeeh">
+    <h2>📿 السبحة الإلكترونية</h2>
+    <p class="sub">اضغط على الدائرة لزيادة عداد التسبيح</p>
+    <div class="tasbeeh">
+      <div style="font-size:18px">الذكر الحالي: <b id="zekrName" style="color:#ffd166">سبحان الله</b></div>
+      <div class="big-circle" onclick="tasbeeh()"><b id="tasCount">0</b><span>اضغط للتسبيح</span></div>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+        <button class="btn" onclick="setZekr('سبحان الله')">سبحان الله</button>
+        <button class="btn" onclick="setZekr('الحمد لله')" style="background:#fff">الحمد لله</button>
+        <button class="btn" onclick="setZekr('الله أكبر')" style="background:#06d6a0">الله أكبر</button>
+        <button class="btn" onclick="resetTas()" style="background:#ff2e63;color:#fff">تصفير</button>
+      </div>
+      <p id="tasMsg" style="margin-top:15px;color:#a8c5b5">ابدأ التسبيح، وتذكر الله بقلب حاضر.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>💌 أدعية مختارة</h2>
+    <p class="sub">أدعية يمكنك قراءتها والدعاء بها</p>
+    <div class="duas">
+      <div class="dua"><b>دعاء الهم والحزن 🤲</b><br>اللهم إني أعوذ بك من الهم والحزن، والعجز والكسل، والبخل والجبن، وضلع الدين وغلبة الرجال.</div>
+      <div class="dua"><b>دعاء العفو 🤍</b><br>اللهم إنك عفو تحب العفو فاعف عني.</div>
+      <div class="dua"><b>دعاء الرزق</b><br>اللهم ارزقني رزقًا حلالًا طيبًا، وبارك لي فيه.</div>
+      <div class="dua"><b>دعاء التوفيق 🎓</b><br>اللهم لا سهل إلا ما جعلته سهلًا، وأنت تجعل الحزن إذا شئت سهلًا.</div>
+      <div class="dua"><b>دعاء للوالدين ❤️</b><br>رب ارحمهما كما ربياني صغيرًا.</div>
+      <div class="dua"><b>دعاء قبل النوم 🌙</b><br>باسمك اللهم أموت وأحيا.</div>
+    </div>
+  </section>
+
+  <section id="ask">
+    <h2>💬 اكتب سؤالك</h2>
+    <p class="sub">يمكنك كتابة سؤال عام. لا تكتب اسمك أو رقم هاتفك أو أي معلومات خاصة.</p>
+    <div class="ask-box">
+      <input id="qInput" type="text" placeholder="اكتب عنوان سؤالك هنا..." aria-label="عنوان السؤال">
+      <br>
+      <textarea id="qDetails" rows="3" placeholder="اكتب تفاصيل السؤال..." aria-label="تفاصيل السؤال"></textarea>
+      <br>
+      <button onclick="sendQ()">إرسال</button>
+      <p id="qMsg" style="margin-top:12px;color:#0f5132;font-weight:700"></p>
+      <p style="font-size:13px;color:#888;margin-top:10px">تنبيه: هذه نسخة تجريبية؛ لن يتم إرسال السؤال إلى معاذ أو تخزينه. يلزم ربط الموقع بخدمة خلفية لتفعيل الاستقبال.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>🔥 تحدي الـ 7 أيام</h2>
+    <p class="sub">اضغط على اليوم الذي أنجزت مهمته. حالة الإنجاز مؤقتة أثناء فتح الصفحة.</p>
+    <div class="grid" id="challenge"></div>
+  </section>
+
+  <footer>
+    <div style="font-size:60px">🕌</div>
+    <div class="name">موقع هداية</div>
+    صُنع بكل حب وإتقان بواسطة<br>
+    <b style="color:#ffd166;font-size:18px">معاذ أسعد</b><br>
+    <span>لو الموقع ده لمس قلبك، ادعيلي دعوة حلوة ❤️</span><br><br>
+    <span class="heart">♥</span> اتعمل عشان الشباب ترجع لربنا <span class="heart">♥</span><br>
+    © 2026 هداية - معاذ أسعد - جميع الحقوق محفوظة
+  </footer>
+
+  <script>
+    const ayahs = [
+      {t:"وَمَن يَتَّقِ اللَّهَ يَجْعَل لَّهُ مَخْرَجًا وَيَرْزُقْهُ مِنْ حَيْثُ لَا يَحْتَسِبُ",d:"تذكير بالتقوى والثقة برزق الله وتدبيره. (الطلاق: 2-3)"},
+      {t:"فَإِنَّ مَعَ الْعُسْرِ يُسْرًا",d:"تذكير بأن مع العسر يسرًا. (الشرح: 5)"},
+      {t:"وَلَا تَيْأَسُوا مِن رَّوْحِ اللَّهِ",d:"لا تيأسوا من رحمة الله وفرجه. (يوسف: 87)"},
+      {t:"أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ",d:"تطمئن القلوب بذكر الله. (الرعد: 28)"},
+      {t:"قُلْ يَا عِبَادِيَ الَّذِينَ أَسْرَفُوا عَلَىٰ أَنفُسِهِمْ لَا تَقْنَطُوا مِن رَّحْمَةِ اللَّهِ",d:"دعوة إلى عدم القنوط من رحمة الله. (الزمر: 53)"}
+    ];
+
+    function changeAyah(i) {
+      document.getElementById('ayahText').textContent = ayahs[i].t;
+      document.getElementById('ayahTrans').textContent = ayahs[i].d;
+    }
+    function randomAyah() {
+      changeAyah(Math.floor(Math.random() * ayahs.length));
+    }
+    function setPrayer(el, name, time, desc) {
+      document.getElementById('prayerTitle').textContent = 'الصلاة: ' + name + ' - ' + time;
+      document.getElementById('prayerDesc').textContent = desc;
+      document.querySelectorAll('.time').forEach(item => item.classList.remove('active'));
+      el.classList.add('active');
+    }
+    function count(el) {
+      const value = Number(el.textContent) + 1;
+      el.textContent = value;
+      if (value === 33) alert('أحسنت! وصلت إلى 33 مرة.');
+    }
+
+    let tas = 0;
+    let zekr = 'سبحان الله';
+    function tasbeeh() {
+      tas++;
+      document.getElementById('tasCount').textContent = tas;
+      const msgs = ['ما شاء الله، استمر', 'تذكر الله بقلب حاضر', 'زادك الله خيرًا', 'استمر على الذكر'];
+      document.getElementById('tasMsg').textContent = msgs[tas % msgs.length];
+    }
+    function setZekr(z) {
+      zekr = z;
+      tas = 0;
+      document.getElementById('zekrName').textContent = z;
+      document.getElementById('tasCount').textContent = '0';
+      document.getElementById('tasMsg').textContent = 'بدأت ذكرًا جديدًا.';
+    }
+    function resetTas() {
+      tas = 0;
+      document.getElementById('tasCount').textContent = '0';
+      document.getElementById('tasMsg').textContent = 'تم تصفير العداد.';
+    }
+    function sendQ() {
+      const title = document.getElementById('qInput').value.trim();
+      const details = document.getElementById('qDetails').value.trim();
+      const msg = document.getElementById('qMsg');
+      if (!title && !details) {
+        msg.textContent = 'اكتب سؤالك أولًا.';
+        return;
+      }
+      msg.textContent = 'تم إدخال سؤالك في النموذج التجريبي فقط. لم يتم إرساله أو تخزينه.';
+    }
+
+    const days = [
+      'اليوم 1: حافظ على الصلاة',
+      'اليوم 2: اقرأ صفحة قرآن',
+      'اليوم 3: أكثر من الاستغفار',
+      'اليوم 4: حافظ على الصلوات',
+      'اليوم 5: أحسن إلى شخص',
+      'اليوم 6: تصدق بما تستطيع',
+      'اليوم 7: ادعُ لمن تحب'
+    ];
+    const challenge = document.getElementById('challenge');
+    days.forEach((day, index) => {
+      const div = document.createElement('div');
+      div.className = 'card';
+      const icon = document.createElement('div');
+      icon.className = 'icon';
+      icon.textContent = '📅';
+      const heading = document.createElement('h3');
+      heading.textContent = day;
+      const paragraph = document.createElement('p');
+      paragraph.textContent = 'اضغط هنا عند إتمام المهمة';
+      const status = document.createElement('div');
+      status.className = 'go';
+      status.textContent = 'لم يكتمل بعد';
+      div.append(icon, heading, paragraph, status);
+      div.addEventListener('click', () => {
+        const done = div.classList.toggle('completed');
+        div.style.background = done ? '#0f5132' : '';
+        div.style.borderColor = done ? '#ffd166' : '';
+        status.textContent = done ? 'تم الإنجاز ✓' : 'لم يكتمل بعد';
+      });
+      challenge.appendChild(div);
+    });
+
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('show');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, {threshold: 0.1});
+      document.querySelectorAll('section').forEach(section => observer.observe(section));
+    } else {
+      document.querySelectorAll('section').forEach(section => section.classList.add('show'));
+    }
+  </script>
+</body>
+</html>
